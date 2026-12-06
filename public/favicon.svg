@@ -4,5 +4,5 @@
   <!-- Orbital ring -->
   <ellipse cx="16" cy="16" rx="13" ry="7" transform="rotate(-20 16 16)" stroke="#00e5a0" stroke-width="1.2" fill="none" opacity="0.6"/>
   <!-- Green dot (particle on orbit) -->
-  <circle cx="20" cy="12" r="3" fill="#00e5a0"/>
+  <circle cx="22" cy="20" r="1.8" fill="#00e5a0"/>
 </svg>

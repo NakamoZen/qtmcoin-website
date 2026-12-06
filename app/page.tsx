@@ -17,14 +17,15 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════ */}
       <section id="hero" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
         <div className="fade-up fade-up-1 mb-4">
-          <Logo size={360} />
+          <div className="hidden md:block"><Logo size={360} /></div>
+          <div className="md:hidden"><Logo size={260} /></div>
         </div>
 
-        <p className="fade-up fade-up-2 text-[11px] tracking-[0.4em] uppercase text-[var(--accent)] mb-8 opacity-70">
+        <p className="fade-up fade-up-2 text-[11px] tracking-[0.4em] uppercase text-[var(--accent)] mb-8 opacity-70 text-center leading-6">
           Post-Quantum &middot; Hash-Based &middot; Lattice-Free
         </p>
 
-        <div className="fade-up fade-up-3 h-6 text-[13px] tracking-wide text-[#8899aa] font-mono">
+        <div className="fade-up fade-up-3 h-6 text-[11px] md:text-[13px] tracking-wide text-[#8899aa] font-mono text-center">
           <TypeWriter
             texts={[
               "The first L1 chain with zero lattice dependency",
@@ -98,7 +99,7 @@ export default function Home() {
         <div className="mt-20 w-[200px] h-[1px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-20" />
 
         {/* Sub-stats */}
-        <div className="mt-12 grid grid-cols-3 gap-16 text-center">
+        <div className="mt-12 grid grid-cols-3 gap-6 md:gap-16 text-center">
           <div>
             <div className="text-[20px] font-light text-[#aabbcc] font-mono">FIPS 205</div>
             <div className="text-[8px] tracking-[0.3em] uppercase text-[#445566] mt-1">Signatures</div>
@@ -249,7 +250,7 @@ export default function Home() {
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-10 text-[11px] tracking-[0.3em] uppercase mb-6">
+        <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-[11px] tracking-[0.3em] uppercase mb-6">
           <a
             href="https://github.com/qtmcoin/qtmcoin"
             target="_blank"
