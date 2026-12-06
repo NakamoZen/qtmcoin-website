@@ -3,17 +3,19 @@ import Logo from "./components/Logo";
 import TypeWriter from "./components/TypeWriter";
 import AnimatedCounter from "./components/AnimatedCounter";
 import HexStream from "./components/HexStream";
+import DotNav from "./components/DotNav";
 
 export default function Home() {
   return (
     <div className="relative flex flex-col grid-bg">
       <Particles />
       <div className="scanline" />
+      <DotNav />
 
       {/* ═══════════════════════════════════════════════════════════ */}
       {/* HERO — full viewport */}
       {/* ═══════════════════════════════════════════════════════════ */}
-      <section className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
+      <section id="hero" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
         <div className="fade-up fade-up-1 mb-4">
           <Logo size={360} />
         </div>
@@ -44,7 +46,7 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════ */}
       {/* SECTION 2 — Numbers */}
       {/* ═══════════════════════════════════════════════════════════ */}
-      <section className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
+      <section id="numbers" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
         {/* Hex stream decoration */}
         <div className="absolute top-8 left-0 right-0">
           <HexStream />
@@ -115,7 +117,7 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════ */}
       {/* SECTION 3 — Crypto Stack Visualization */}
       {/* ═══════════════════════════════════════════════════════════ */}
-      <section className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
+      <section id="architecture" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
         <h2 className="text-[10px] tracking-[0.5em] uppercase text-[var(--accent)] mb-16 opacity-60">
           Cryptographic Architecture
         </h2>
@@ -191,7 +193,7 @@ export default function Home() {
       {/* ═══════════════════════════════════════════════════════════ */}
       {/* SECTION 4 — Terminal + Links */}
       {/* ═══════════════════════════════════════════════════════════ */}
-      <section className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
+      <section id="terminal" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
         {/* Terminal window */}
         <div className="max-w-xl w-full border border-[#1a2a3a] rounded-md overflow-hidden mb-20">
           {/* Title bar */}
