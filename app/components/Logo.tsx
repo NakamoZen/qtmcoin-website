@@ -71,6 +71,15 @@ export default function Logo({ size = 200 }: { size?: number }) {
         COIN
       </text>
 
+      {/* Primary orbital dot — on ring 1, right-upper arc */}
+      <circle cx="330" cy="68" r="5" fill="#00e5a0" opacity="0.85">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite" />
+      </circle>
+      {/* Glow behind primary dot */}
+      <circle cx="330" cy="68" r="10" fill="#00e5a0" opacity="0.12">
+        <animate attributeName="opacity" values="0.06;0.18;0.06" dur="3s" repeatCount="indefinite" />
+      </circle>
+
       {/* Orbital particles */}
       <circle cx="15" cy="95" r="2.5" fill="#00e5a0" opacity="0.9">
         <animate attributeName="opacity" values="0.3;1;0.3" dur="2.5s" repeatCount="indefinite" />
