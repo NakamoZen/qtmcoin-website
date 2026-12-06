@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "The first Layer-1 blockchain built entirely on hash-based cryptography. FIPS 205 + FIPS 202. Zero lattice dependency. CPU-mined.",
   icons: {
-    icon: "/logo.png",
+    icon: "/favicon.svg",
   },
 };
 
