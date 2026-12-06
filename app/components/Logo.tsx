@@ -54,7 +54,7 @@ export default function Logo({ size = 200 }: { size?: number }) {
         fill="url(#textGrad)"
         letterSpacing="24"
       >
-        qtm
+        QTM
       </text>
 
       {/* coin subtitle */}
