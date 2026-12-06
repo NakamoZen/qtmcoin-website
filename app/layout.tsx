@@ -8,7 +8,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "QTMCoin — Post-Quantum. Hash-Based. Lattice-Free.",
+  title: "qtmcoin — Post-Quantum. Hash-Based. Lattice-Free.",
   description:
     "The first Layer-1 blockchain built entirely on hash-based cryptography. FIPS 205 + FIPS 202. Zero lattice dependency. CPU-mined.",
   icons: {

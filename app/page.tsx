@@ -209,7 +209,7 @@ export default function Home() {
             <div className="text-[#445566]">$ qtm info</div>
             <div className="text-[#667788] mt-2">
               <span className="text-[var(--accent)]">chain</span>
-              {"     "}QTMCoin Mainnet
+              {"     "}qtmcoin mainnet
             </div>
             <div className="text-[#667788]">
               <span className="text-[var(--accent)]">sig</span>
@@ -300,7 +300,7 @@ export default function Home() {
           <HexStream />
         </div>
         <p className="text-[8px] tracking-[0.4em] uppercase text-[#223344]">
-          &copy; 2026 QTMCoin &middot; Hash-based &middot; Lattice-free &middot; Quantum-proof
+          &copy; 2026 qtmcoin &middot; Hash-based &middot; Lattice-free &middot; Quantum-proof
         </p>
       </footer>
     </div>

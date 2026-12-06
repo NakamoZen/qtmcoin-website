@@ -54,10 +54,10 @@ export default function Logo({ size = 200 }: { size?: number }) {
         fill="url(#textGrad)"
         letterSpacing="24"
       >
-        QTM
+        qtm
       </text>
 
-      {/* COIN subtitle */}
+      {/* coin subtitle */}
       <text
         x="200"
         y="158"
@@ -68,7 +68,7 @@ export default function Logo({ size = 200 }: { size?: number }) {
         fill="url(#subGrad)"
         letterSpacing="14"
       >
-        COIN
+        coin
       </text>
 
       {/* Rotating orbital dot — follows ring 1 path */}
