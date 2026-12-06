@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 const sections = [
   { id: "hero", label: "Home" },
@@ -26,24 +26,31 @@ export default function DotNav() {
           }
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.3 }
     );
 
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
+  const scrollTo = useCallback((id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, []);
+
   return (
-    <nav className="fixed right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-5">
+    <nav className="fixed right-5 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-1">
       {sections.map((s, i) => (
-        <a
+        <button
           key={s.id}
-          href={`#${s.id}`}
+          onClick={() => scrollTo(s.id)}
           aria-label={s.label}
-          className="group relative flex items-center"
+          className="group relative flex items-center justify-center w-10 h-10 cursor-pointer"
         >
           {/* Label tooltip */}
-          <span className="absolute right-6 opacity-0 group-hover:opacity-100 transition-opacity text-[8px] tracking-[0.2em] uppercase text-[#667788] whitespace-nowrap pointer-events-none">
+          <span className="absolute right-10 opacity-0 group-hover:opacity-100 transition-opacity text-[8px] tracking-[0.2em] uppercase text-[#667788] whitespace-nowrap pointer-events-none">
             {s.label}
           </span>
           {/* Dot */}
@@ -54,7 +61,7 @@ export default function DotNav() {
                 : "w-1.5 h-1.5 bg-[#334455] group-hover:bg-[#667788]"
             }`}
           />
-        </a>
+        </button>
       ))}
     </nav>
   );
