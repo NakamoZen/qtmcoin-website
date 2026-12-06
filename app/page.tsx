@@ -251,7 +251,7 @@ export default function Home() {
         {/* Links */}
         <div className="flex items-center gap-10 text-[11px] tracking-[0.3em] uppercase mb-6">
           <a
-            href="https://github.com/NakamoZen"
+            href="https://github.com/qtmcoin/qtmcoin"
             target="_blank"
             rel="noopener noreferrer"
             className="link-glow text-[#667788] flex items-center gap-2"
