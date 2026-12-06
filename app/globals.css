@@ -16,11 +16,18 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  overflow-y: auto;
+  height: auto;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-mono), 'SF Mono', 'Fira Code', monospace;
   overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
 }
 
 /* Particle canvas background */

@@ -6,7 +6,7 @@ import HexStream from "./components/HexStream";
 
 export default function Home() {
   return (
-    <div className="relative flex flex-col min-h-[400vh] grid-bg">
+    <div className="relative flex flex-col grid-bg">
       <Particles />
       <div className="scanline" />
 
