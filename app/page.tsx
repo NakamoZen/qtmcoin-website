@@ -276,7 +276,7 @@ export default function Home() {
           </a>
           <span className="text-[#1a2a3a]">/</span>
           <a
-            href="https://x.com/QTMCoin"
+            href="https://x.com/QTMCoin0x"
             target="_blank"
             rel="noopener noreferrer"
             className="link-glow text-[#667788] flex items-center gap-2"
