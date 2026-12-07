@@ -42,6 +42,14 @@ export default function Navbar() {
             Docs
           </a>
           <a
+            href="https://qtmcoin.github.io/qtmcoin-explorer/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[12px] tracking-[0.02em] text-[#778899] hover:text-white transition-colors"
+          >
+            Explorer
+          </a>
+          <a
             href="https://github.com/qtmcoin/qtmcoin"
             target="_blank"
             rel="noopener noreferrer"

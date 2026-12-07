@@ -362,6 +362,7 @@ export default function Home() {
               <div className="text-[9px] tracking-[0.3em] uppercase text-[var(--accent)] opacity-40 mb-4">More</div>
               <div className="flex flex-col gap-2">
                 <a href="https://qtmcoin.github.io/docs-site/" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Documentation Portal</a>
+                <a href="https://qtmcoin.github.io/qtmcoin-explorer/" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Block Explorer</a>
                 <a href="https://qtmcoin.github.io/docs-site/docs/contributing" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Contributing</a>
               </div>
             </div>
