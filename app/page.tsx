@@ -1,7 +1,6 @@
 import Particles from "./components/Particles";
 import Logo from "./components/Logo";
 import TypeWriter from "./components/TypeWriter";
-import AnimatedCounter from "./components/AnimatedCounter";
 import HexStream from "./components/HexStream";
 import DotNav from "./components/DotNav";
 
@@ -44,58 +43,56 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════ */}
-      {/* SECTION 2 — Numbers */}
+      {/* SECTION 2 — Get Started */}
       {/* ═══════════════════════════════════════════════════════════ */}
-      <section id="numbers" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
-        {/* Hex stream decoration */}
-        <div className="absolute top-8 left-0 right-0">
-          <HexStream />
+      <section id="get-started" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
+        <h2 className="text-[10px] tracking-[0.5em] uppercase text-[var(--accent)] mb-16 opacity-60">
+          Get Started
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl w-full">
+          {/* Step 1 — Run a Node */}
+          <a
+            href="https://github.com/qtmcoin/qtmcoin"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group border border-[#1a2a3a] hover:border-[var(--accent)] transition-all duration-500 p-8 rounded-sm hover:bg-[rgba(0,229,160,0.02)]"
+          >
+            <div className="text-[28px] mb-4 opacity-40 group-hover:opacity-80 transition-opacity">01</div>
+            <div className="text-[14px] font-light text-[#ddeeff] mb-2 tracking-wide">Run a Node</div>
+            <div className="text-[10px] text-[#556677] leading-5">
+              Clone the repo, build from source, and run your own qtmcoin node. Rust + Cargo required.
+            </div>
+          </a>
+
+          {/* Step 2 — Mine */}
+          <a
+            href="https://github.com/qtmcoin/qtmcoin-docs"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group border border-[#1a2a3a] hover:border-[var(--accent)] transition-all duration-500 p-8 rounded-sm hover:bg-[rgba(0,229,160,0.02)]"
+          >
+            <div className="text-[28px] mb-4 opacity-40 group-hover:opacity-80 transition-opacity">02</div>
+            <div className="text-[14px] font-light text-[#ddeeff] mb-2 tracking-wide">Mine</div>
+            <div className="text-[10px] text-[#556677] leading-5">
+              CPU-mined with no special hardware. Start mining on your laptop or desktop. No ASIC needed.
+            </div>
+          </a>
+
+          {/* Step 3 — Contribute */}
+          <a
+            href="https://github.com/qtmcoin/qtmcoin"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group border border-[#1a2a3a] hover:border-[var(--accent)] transition-all duration-500 p-8 rounded-sm hover:bg-[rgba(0,229,160,0.02)]"
+          >
+            <div className="text-[28px] mb-4 opacity-40 group-hover:opacity-80 transition-opacity">03</div>
+            <div className="text-[14px] font-light text-[#ddeeff] mb-2 tracking-wide">Contribute</div>
+            <div className="text-[10px] text-[#556677] leading-5">
+              Open source from day one. Report bugs, submit pull requests, or join the discussion on GitHub.
+            </div>
+          </a>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-20 max-w-5xl">
-          {/* Stat 1 */}
-          <div className="flex flex-col items-center gap-3">
-            <div className="text-[36px] font-light text-[var(--accent)] font-mono">
-              <AnimatedCounter end={128} suffix="-bit" />
-            </div>
-            <div className="text-[9px] tracking-[0.3em] uppercase text-[#556677]">
-              Quantum Security
-            </div>
-          </div>
-
-          {/* Stat 2 */}
-          <div className="flex flex-col items-center gap-3">
-            <div className="text-[36px] font-light text-[var(--accent)] font-mono">
-              <AnimatedCounter end={0} />
-            </div>
-            <div className="text-[9px] tracking-[0.3em] uppercase text-[#556677]">
-              Lattice Dependency
-            </div>
-          </div>
-
-          {/* Stat 3 */}
-          <div className="flex flex-col items-center gap-3">
-            <div className="text-[36px] font-light text-[var(--accent)] font-mono">
-              CPU
-            </div>
-            <div className="text-[9px] tracking-[0.3em] uppercase text-[#556677]">
-              Mined
-            </div>
-          </div>
-
-          {/* Stat 4 */}
-          <div className="flex flex-col items-center gap-3">
-            <div className="text-[36px] font-light text-[var(--accent)] font-mono">
-              <AnimatedCounter end={0} suffix="%" />
-            </div>
-            <div className="text-[9px] tracking-[0.3em] uppercase text-[#556677]">
-              Premine
-            </div>
-          </div>
-        </div>
-
-        {/* Divider */}
-        <div className="mt-20 w-[200px] h-[1px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-20" />
       </section>
 
       {/* ═══════════════════════════════════════════════════════════ */}
@@ -113,30 +110,22 @@ export default function Home() {
           </div>
           {/* Terminal body */}
           <div className="p-5 bg-[#060b18] font-mono text-[11px] leading-6">
-            <div className="text-[#445566]">$ qtmcoin-node --dev</div>
-            <div className="text-[#667788] mt-2">
-              <span className="text-[var(--accent)]">status</span>
-              {"    "}initializing...
+            <div className="text-[#445566]">$ cargo build --release</div>
+            <div className="text-[#667788] mt-1">
+              {"   "}Compiling qtmcoin-node v0.1.0
+            </div>
+            <div className="text-[var(--accent)]">
+              {"    "}Finished `release` profile
+            </div>
+            <div className="text-[#445566] mt-3">$ ./target/release/qtmcoin-node --dev</div>
+            <div className="text-[#667788] mt-1">
+              {"   "}Initializing genesis block...
             </div>
             <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">chain</span>
-              {"     "}qtmcoin
+              {"   "}Node started on 127.0.0.1:9944
             </div>
-            <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">crypto</span>
-              {"    "}post-quantum (hash-based)
-            </div>
-            <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">lattice</span>
-              {"   "}none
-            </div>
-            <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">mining</span>
-              {"    "}CPU
-            </div>
-            <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">premine</span>
-              {"   "}0%
+            <div className="text-[var(--accent)]">
+              {"   "}Ready to mine. Waiting for peers...
             </div>
             <div className="mt-3 text-[#445566]">
               $ <span className="cursor-blink text-[var(--accent)]">|</span>
