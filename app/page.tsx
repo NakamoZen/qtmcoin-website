@@ -29,9 +29,8 @@ export default function Home() {
           <TypeWriter
             texts={[
               "The first L1 chain with zero lattice dependency",
-              "FIPS 205 signatures from genesis block",
+              "Post-quantum from genesis block",
               "CPU-mined. Fair launch. No premine.",
-              "128-bit quantum security. Stateless signatures.",
               "Built on hash functions — nothing else.",
             ]}
           />
@@ -77,10 +76,10 @@ export default function Home() {
           {/* Stat 3 */}
           <div className="flex flex-col items-center gap-3">
             <div className="text-[36px] font-light text-[var(--accent)] font-mono">
-              <AnimatedCounter end={7856} suffix="B" />
+              CPU
             </div>
             <div className="text-[9px] tracking-[0.3em] uppercase text-[#556677]">
-              Signature Size
+              Mined
             </div>
           </div>
 
@@ -97,102 +96,10 @@ export default function Home() {
 
         {/* Divider */}
         <div className="mt-20 w-[200px] h-[1px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-20" />
-
-        {/* Sub-stats */}
-        <div className="mt-12 grid grid-cols-3 gap-6 md:gap-16 text-center">
-          <div>
-            <div className="text-[20px] font-light text-[#aabbcc] font-mono">FIPS 205</div>
-            <div className="text-[8px] tracking-[0.3em] uppercase text-[#445566] mt-1">Signatures</div>
-          </div>
-          <div>
-            <div className="text-[20px] font-light text-[#aabbcc] font-mono">FIPS 202</div>
-            <div className="text-[8px] tracking-[0.3em] uppercase text-[#445566] mt-1">Block Hash</div>
-          </div>
-          <div>
-            <div className="text-[20px] font-light text-[#aabbcc] font-mono">RandomX</div>
-            <div className="text-[8px] tracking-[0.3em] uppercase text-[#445566] mt-1">CPU Mining</div>
-          </div>
-        </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════ */}
-      {/* SECTION 3 — Crypto Stack Visualization */}
-      {/* ═══════════════════════════════════════════════════════════ */}
-      <section id="architecture" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
-        <h2 className="text-[10px] tracking-[0.5em] uppercase text-[var(--accent)] mb-16 opacity-60">
-          Cryptographic Architecture
-        </h2>
-
-        <div className="flex flex-col gap-1 font-mono max-w-2xl w-full">
-          {/* Layer 1 */}
-          <div className="group relative border border-[#1a2a3a] hover:border-[var(--accent)] transition-all duration-500 p-6 rounded-sm hover:bg-[rgba(0,229,160,0.02)]">
-            <div className="flex justify-between items-baseline">
-              <span className="text-[11px] tracking-[0.2em] text-[var(--accent)]">SIGNATURES</span>
-              <span className="text-[9px] text-[#445566]">LAYER 01</span>
-            </div>
-            <div className="mt-3 text-[20px] font-light text-[#ddeeff]">SPHINCS+</div>
-            <div className="mt-1 text-[10px] text-[#556677] tracking-wide">
-              SLH-DSA-SHA2-128s &middot; FIPS 205 &middot; Hash-based &middot; Stateless &middot; No lattice math
-            </div>
-            <div className="absolute right-6 top-1/2 -translate-y-1/2 text-[28px] text-[#1a2a3a] group-hover:text-[var(--accent)] transition-colors opacity-30">
-              &#x2588;&#x2588;
-            </div>
-          </div>
-
-          {/* Layer 2 */}
-          <div className="group relative border border-[#1a2a3a] hover:border-[var(--accent)] transition-all duration-500 p-6 rounded-sm hover:bg-[rgba(0,229,160,0.02)]">
-            <div className="flex justify-between items-baseline">
-              <span className="text-[11px] tracking-[0.2em] text-[var(--accent)]">BLOCK HASH</span>
-              <span className="text-[9px] text-[#445566]">LAYER 02</span>
-            </div>
-            <div className="mt-3 text-[20px] font-light text-[#ddeeff]">SHA-3 Keccak</div>
-            <div className="mt-1 text-[10px] text-[#556677] tracking-wide">
-              FIPS 202 &middot; Sponge construction &middot; Structural diversity from SHA-2
-            </div>
-            <div className="absolute right-6 top-1/2 -translate-y-1/2 text-[28px] text-[#1a2a3a] group-hover:text-[var(--accent)] transition-colors opacity-30">
-              &#x2588;&#x2588;
-            </div>
-          </div>
-
-          {/* Layer 3 */}
-          <div className="group relative border border-[#1a2a3a] hover:border-[var(--accent)] transition-all duration-500 p-6 rounded-sm hover:bg-[rgba(0,229,160,0.02)]">
-            <div className="flex justify-between items-baseline">
-              <span className="text-[11px] tracking-[0.2em] text-[var(--accent)]">CONSENSUS</span>
-              <span className="text-[9px] text-[#445566]">LAYER 03</span>
-            </div>
-            <div className="mt-3 text-[20px] font-light text-[#ddeeff]">RandomX PoW</div>
-            <div className="mt-1 text-[10px] text-[#556677] tracking-wide">
-              CPU-only &middot; ASIC-resistant &middot; 2GB memory-hard &middot; Monero merge-mined
-            </div>
-            <div className="absolute right-6 top-1/2 -translate-y-1/2 text-[28px] text-[#1a2a3a] group-hover:text-[var(--accent)] transition-colors opacity-30">
-              &#x2588;&#x2588;
-            </div>
-          </div>
-
-          {/* Layer 4 */}
-          <div className="group relative border border-[#1a2a3a] hover:border-[var(--accent)] transition-all duration-500 p-6 rounded-sm hover:bg-[rgba(0,229,160,0.02)]">
-            <div className="flex justify-between items-baseline">
-              <span className="text-[11px] tracking-[0.2em] text-[var(--accent)]">KEY EXCHANGE</span>
-              <span className="text-[9px] text-[#445566]">LAYER 04</span>
-            </div>
-            <div className="mt-3 text-[20px] font-light text-[#ddeeff]">HQC</div>
-            <div className="mt-1 text-[10px] text-[#556677] tracking-wide">
-              Code-based KEM &middot; FIPS 207 (planned) &middot; Not lattice &middot; Forward secrecy
-            </div>
-            <div className="absolute right-6 top-1/2 -translate-y-1/2 text-[28px] text-[#1a2a3a] group-hover:text-[var(--accent)] transition-colors opacity-30">
-              &#x2588;&#x2588;
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom label */}
-        <div className="mt-8 text-[8px] tracking-[0.4em] uppercase text-[#334455]">
-          Every layer is hash-based or code-based &middot; Zero lattice dependency
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════ */}
-      {/* SECTION 4 — Terminal + Links */}
+      {/* SECTION 3 — Terminal + Links */}
       {/* ═══════════════════════════════════════════════════════════ */}
       <section id="terminal" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
         {/* Terminal window */}
@@ -206,42 +113,30 @@ export default function Home() {
           </div>
           {/* Terminal body */}
           <div className="p-5 bg-[#060b18] font-mono text-[11px] leading-6">
-            <div className="text-[#445566]">$ qtm info</div>
+            <div className="text-[#445566]">$ qtmcoin-node --dev</div>
             <div className="text-[#667788] mt-2">
+              <span className="text-[var(--accent)]">status</span>
+              {"    "}initializing...
+            </div>
+            <div className="text-[#667788]">
               <span className="text-[var(--accent)]">chain</span>
-              {"     "}qtmcoin mainnet
+              {"     "}qtmcoin
             </div>
             <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">sig</span>
-              {"       "}SPHINCS+ SLH-DSA-SHA2-128s (FIPS 205)
-            </div>
-            <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">hash</span>
-              {"      "}SHA-3 Keccak-256 (FIPS 202)
-            </div>
-            <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">pow</span>
-              {"       "}RandomX v1.1.4 (CPU-only)
-            </div>
-            <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">merge</span>
-              {"     "}Monero (XMR) compatible
-            </div>
-            <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">block</span>
-              {"     "}4 MB / 30s
+              <span className="text-[var(--accent)]">crypto</span>
+              {"    "}post-quantum (hash-based)
             </div>
             <div className="text-[#667788]">
               <span className="text-[var(--accent)]">lattice</span>
-              {"   "}0 dependencies
+              {"   "}none
+            </div>
+            <div className="text-[#667788]">
+              <span className="text-[var(--accent)]">mining</span>
+              {"    "}CPU
             </div>
             <div className="text-[#667788]">
               <span className="text-[var(--accent)]">premine</span>
               {"   "}0%
-            </div>
-            <div className="text-[#667788]">
-              <span className="text-[var(--accent)]">framework</span>
-              {" "}Substrate (Rust)
             </div>
             <div className="mt-3 text-[#445566]">
               $ <span className="cursor-blink text-[var(--accent)]">|</span>

@@ -5,7 +5,6 @@ import { useEffect, useState, useCallback } from "react";
 const sections = [
   { id: "hero", label: "Home" },
   { id: "numbers", label: "Numbers" },
-  { id: "architecture", label: "Architecture" },
   { id: "terminal", label: "Terminal" },
 ];
 
