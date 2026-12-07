@@ -4,8 +4,10 @@ import { useEffect, useState, useCallback } from "react";
 
 const sections = [
   { id: "hero", label: "Home" },
+  { id: "highlights", label: "Standards" },
   { id: "numbers", label: "Numbers" },
-  { id: "get-started", label: "Get Started" },
+  { id: "why", label: "Why" },
+  { id: "get-started", label: "Build" },
   { id: "terminal", label: "Terminal" },
 ];
 
