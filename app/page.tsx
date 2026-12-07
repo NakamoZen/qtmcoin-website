@@ -321,6 +321,18 @@ export default function Home() {
           </a>
           <span className="text-[#1a2a3a]">/</span>
           <a
+            href="https://qtmcoin.github.io/qtmcoin-explorer/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-glow text-[#667788] flex items-center gap-2"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z" />
+            </svg>
+            Explorer
+          </a>
+          <span className="text-[#1a2a3a]">/</span>
+          <a
             href="https://x.com/QTMCoin0x"
             target="_blank"
             rel="noopener noreferrer"
