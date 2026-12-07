@@ -264,7 +264,7 @@ export default function Home() {
           </a>
           <span className="text-[#1a2a3a]">/</span>
           <a
-            href="https://github.com/NakamoZen/qtmcoin-docs"
+            href="https://github.com/qtmcoin/qtmcoin-docs"
             target="_blank"
             rel="noopener noreferrer"
             className="link-glow text-[#667788] flex items-center gap-2"
