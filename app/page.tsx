@@ -1,6 +1,7 @@
 import Particles from "./components/Particles";
 import Logo from "./components/Logo";
 import TypeWriter from "./components/TypeWriter";
+import AnimatedCounter from "./components/AnimatedCounter";
 import HexStream from "./components/HexStream";
 import DotNav from "./components/DotNav";
 
@@ -43,7 +44,56 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════ */}
-      {/* SECTION 2 — Get Started */}
+      {/* SECTION 2 — Numbers */}
+      {/* ═══════════════════════════════════════════════════════════ */}
+      <section id="numbers" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
+        <div className="absolute top-8 left-0 right-0">
+          <HexStream />
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-20 max-w-5xl">
+          <div className="flex flex-col items-center gap-3">
+            <div className="text-[36px] font-light text-[var(--accent)] font-mono">
+              <AnimatedCounter end={128} suffix="-bit" />
+            </div>
+            <div className="text-[9px] tracking-[0.3em] uppercase text-[#556677]">
+              Quantum Security
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center gap-3">
+            <div className="text-[36px] font-light text-[var(--accent)] font-mono">
+              <AnimatedCounter end={0} />
+            </div>
+            <div className="text-[9px] tracking-[0.3em] uppercase text-[#556677]">
+              Lattice Dependency
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center gap-3">
+            <div className="text-[36px] font-light text-[var(--accent)] font-mono">
+              <AnimatedCounter end={7856} suffix="B" />
+            </div>
+            <div className="text-[9px] tracking-[0.3em] uppercase text-[#556677]">
+              Signature Size
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center gap-3">
+            <div className="text-[36px] font-light text-[var(--accent)] font-mono">
+              <AnimatedCounter end={0} suffix="%" />
+            </div>
+            <div className="text-[9px] tracking-[0.3em] uppercase text-[#556677]">
+              Premine
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-20 w-[200px] h-[1px] bg-gradient-to-r from-transparent via-[var(--accent)] to-transparent opacity-20" />
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════ */}
+      {/* SECTION 3 — Get Started */}
       {/* ═══════════════════════════════════════════════════════════ */}
       <section id="get-started" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6">
         <h2 className="text-[10px] tracking-[0.5em] uppercase text-[var(--accent)] mb-16 opacity-60">
