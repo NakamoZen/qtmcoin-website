@@ -136,6 +136,13 @@ export default function Home() {
           </a>
         </div>
 
+        <a
+          href="#subscribe"
+          className="fade-up fade-up-5 mt-6 text-[11px] tracking-[0.2em] text-[#556677] hover:text-[var(--accent)] transition-colors relative z-10"
+        >
+          Stay updated &rarr;
+        </a>
+
         {/* Scroll indicator */}
         <div className="absolute bottom-10 flex flex-col items-center gap-2 z-10">
           <span className="text-[8px] tracking-[0.4em] uppercase text-[#334455]">scroll</span>
@@ -243,6 +250,25 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════ */}
+      {/* SUBSCRIBE */}
+      {/* ═══════════════════════════════════════════════════════════ */}
+      <section id="subscribe" className="relative z-10 py-24 md:py-32 px-6 subscribe-gradient">
+        <div className="section-line-top" />
+        <div className="max-w-[520px] mx-auto text-center">
+          <div className="text-[10px] tracking-[0.5em] uppercase text-[var(--accent)] opacity-40 mb-4">
+            Stay Updated
+          </div>
+          <h2 className="text-[24px] md:text-[32px] font-semibold text-[#ddeeff] tracking-tight mb-4">
+            Don&apos;t miss the genesis block
+          </h2>
+          <p className="text-[13px] text-[#667788] leading-7 mb-10">
+            Subscribe to get notified about mainnet launch, mining updates, and project milestones.
+          </p>
+          <SubscribeForm />
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════ */}
       {/* FEATURES / DOCUMENTATION CARDS */}
       {/* ═══════════════════════════════════════════════════════════ */}
       <section id="get-started" className="relative z-10 py-24 md:py-32 px-6 features-gradient">
@@ -332,25 +358,6 @@ export default function Home() {
             </svg>
             Twitter
           </a>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════ */}
-      {/* SUBSCRIBE */}
-      {/* ═══════════════════════════════════════════════════════════ */}
-      <section id="subscribe" className="relative z-10 py-24 md:py-32 px-6 subscribe-gradient">
-        <div className="section-line-top" />
-        <div className="max-w-[520px] mx-auto text-center">
-          <div className="text-[10px] tracking-[0.5em] uppercase text-[var(--accent)] opacity-40 mb-4">
-            Stay Updated
-          </div>
-          <h2 className="text-[24px] md:text-[32px] font-semibold text-[#ddeeff] tracking-tight mb-4">
-            Don&apos;t miss the genesis block
-          </h2>
-          <p className="text-[13px] text-[#667788] leading-7 mb-10">
-            Subscribe to get notified about mainnet launch, mining updates, and project milestones.
-          </p>
-          <SubscribeForm />
         </div>
       </section>
 

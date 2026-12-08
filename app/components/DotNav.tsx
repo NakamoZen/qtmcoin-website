@@ -7,9 +7,9 @@ const sections = [
   { id: "highlights", label: "Standards" },
   { id: "numbers", label: "Numbers" },
   { id: "why", label: "Why" },
+  { id: "subscribe", label: "Subscribe" },
   { id: "get-started", label: "Start" },
   { id: "terminal", label: "Terminal" },
-  { id: "subscribe", label: "Subscribe" },
 ];
 
 export default function DotNav() {
