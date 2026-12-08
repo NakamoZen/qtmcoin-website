@@ -6,6 +6,7 @@ import HexStream from "./components/HexStream";
 import DotNav from "./components/DotNav";
 import Navbar from "./components/Navbar";
 import CopyTerminal from "./components/CopyTerminal";
+import SubscribeForm from "./components/SubscribeForm";
 
 const highlights = [
   { value: "FIPS 205", label: "Signatures", detail: "NIST PQC Standard" },
@@ -49,31 +50,31 @@ const reasons = [
 const features = [
   {
     num: "01",
+    title: "Start Mining",
+    description: "CPU-only mining. No special hardware required. Any modern computer earns QTM.",
+    link: "https://qtmcoin.github.io/docs-site/docs/getting-started/mining",
+    audience: "Miner",
+  },
+  {
+    num: "02",
+    title: "Get a Wallet",
+    description: "Download the desktop wallet to store, send, and receive QTM. Cross-platform.",
+    link: "https://github.com/qtmcoin/qtmcoin-wallet",
+    audience: "Everyone",
+  },
+  {
+    num: "03",
     title: "Build from Source",
     description: "Clone, compile, and run qtmcoin with Rust nightly. Linux, macOS, Windows.",
     link: "https://qtmcoin.github.io/docs-site/docs/getting-started/build",
     audience: "Developer",
   },
   {
-    num: "02",
+    num: "04",
     title: "Run a Node",
     description: "Start a local dev node or connect to mainnet. JSON-RPC on port 9944.",
     link: "https://qtmcoin.github.io/docs-site/docs/getting-started/run-a-node",
     audience: "Operator",
-  },
-  {
-    num: "03",
-    title: "Start Mining",
-    description: "CPU-only mining. No special hardware required. Configure threads and coinbase.",
-    link: "https://qtmcoin.github.io/docs-site/docs/getting-started/mining",
-    audience: "Miner",
-  },
-  {
-    num: "04",
-    title: "Contributing",
-    description: "Open source from day one. Code style, PR guidelines, and issue triage.",
-    link: "https://qtmcoin.github.io/docs-site/docs/contributing",
-    audience: "Community",
   },
 ];
 
@@ -118,20 +119,20 @@ export default function Home() {
 
         <div className="fade-up fade-up-4 flex gap-4 flex-wrap justify-center relative z-10">
           <a
-            href="https://qtmcoin.github.io/docs-site/docs/getting-started/build"
+            href="https://qtmcoin.github.io/docs-site/docs/getting-started/mining"
             target="_blank"
             rel="noopener noreferrer"
             className="hero-btn-primary"
           >
-            Get Started
+            Start Mining
           </a>
           <a
-            href="https://github.com/qtmcoin/qtmcoin"
+            href="https://github.com/qtmcoin/qtmcoin-wallet"
             target="_blank"
             rel="noopener noreferrer"
             className="hero-btn-secondary"
           >
-            GitHub &rarr;
+            Download Wallet
           </a>
         </div>
 
@@ -297,18 +298,6 @@ export default function Home() {
         {/* Links */}
         <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10 text-[11px] tracking-[0.3em] uppercase mt-16">
           <a
-            href="https://github.com/qtmcoin/qtmcoin"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-glow text-[#667788] flex items-center gap-2"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-            GitHub
-          </a>
-          <span className="text-[#1a2a3a]">/</span>
-          <a
             href="https://qtmcoin.github.io/docs-site/"
             target="_blank"
             rel="noopener noreferrer"
@@ -344,9 +333,24 @@ export default function Home() {
             Twitter
           </a>
         </div>
+      </section>
 
-        <div className="text-[9px] tracking-[0.3em] text-[#334455] mt-8 text-center">
-          contact@qtmcoin.com
+      {/* ═══════════════════════════════════════════════════════════ */}
+      {/* SUBSCRIBE */}
+      {/* ═══════════════════════════════════════════════════════════ */}
+      <section id="subscribe" className="relative z-10 py-24 md:py-32 px-6 subscribe-gradient">
+        <div className="section-line-top" />
+        <div className="max-w-[520px] mx-auto text-center">
+          <div className="text-[10px] tracking-[0.5em] uppercase text-[var(--accent)] opacity-40 mb-4">
+            Stay Updated
+          </div>
+          <h2 className="text-[24px] md:text-[32px] font-semibold text-[#ddeeff] tracking-tight mb-4">
+            Don&apos;t miss the genesis block
+          </h2>
+          <p className="text-[13px] text-[#667788] leading-7 mb-10">
+            Subscribe to get notified about mainnet launch, mining updates, and project milestones.
+          </p>
+          <SubscribeForm />
         </div>
       </section>
 
@@ -365,17 +369,17 @@ export default function Home() {
             <div>
               <div className="text-[9px] tracking-[0.3em] uppercase text-[var(--accent)] opacity-40 mb-4">Community</div>
               <div className="flex flex-col gap-2">
-                <a href="https://github.com/qtmcoin/qtmcoin" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">GitHub</a>
                 <a href="https://x.com/QTMCoin0x" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Twitter</a>
-                <a href="https://github.com/qtmcoin/qtmcoin/issues" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Issues</a>
+                <a href="https://github.com/qtmcoin/qtmcoin" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">GitHub</a>
+                <a href="#subscribe" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Subscribe</a>
               </div>
             </div>
             <div>
-              <div className="text-[9px] tracking-[0.3em] uppercase text-[var(--accent)] opacity-40 mb-4">More</div>
+              <div className="text-[9px] tracking-[0.3em] uppercase text-[var(--accent)] opacity-40 mb-4">Tools</div>
               <div className="flex flex-col gap-2">
-                <a href="https://qtmcoin.github.io/docs-site/" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Documentation Portal</a>
+                <a href="https://github.com/qtmcoin/qtmcoin-wallet" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Desktop Wallet</a>
                 <a href="https://qtmcoin.github.io/qtmcoin-explorer/" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Block Explorer</a>
-                <a href="https://qtmcoin.github.io/docs-site/docs/contributing" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Contributing</a>
+                <a href="https://qtmcoin.github.io/docs-site/" target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#556677] hover:text-[var(--accent)] transition-colors">Documentation</a>
               </div>
             </div>
           </div>

@@ -34,12 +34,20 @@ export default function Navbar() {
           </span>
 
           <a
-            href="https://qtmcoin.github.io/docs-site/"
+            href="https://qtmcoin.github.io/docs-site/docs/getting-started/mining"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[12px] tracking-[0.02em] text-[var(--accent)] hover:text-white transition-colors font-medium"
+          >
+            Mine
+          </a>
+          <a
+            href="https://github.com/qtmcoin/qtmcoin-wallet"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[12px] tracking-[0.02em] text-[#778899] hover:text-white transition-colors"
           >
-            Docs
+            Wallet
           </a>
           <a
             href="https://qtmcoin.github.io/qtmcoin-explorer/"
@@ -50,12 +58,12 @@ export default function Navbar() {
             Explorer
           </a>
           <a
-            href="https://github.com/qtmcoin/qtmcoin"
+            href="https://qtmcoin.github.io/docs-site/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[12px] tracking-[0.02em] text-[#778899] hover:text-white transition-colors"
           >
-            GitHub
+            Docs
           </a>
           <a
             href="https://x.com/QTMCoin0x"
