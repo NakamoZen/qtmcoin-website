@@ -138,7 +138,7 @@ export default function Home() {
 
         <a
           href="#subscribe"
-          className="fade-up fade-up-5 mt-6 text-[11px] tracking-[0.2em] text-[#556677] hover:text-[var(--accent)] transition-colors relative z-10"
+          className="fade-up fade-up-5 mt-8 text-[13px] md:text-[14px] tracking-[0.15em] text-[#667788] hover:text-[var(--accent)] transition-colors relative z-10"
         >
           Stay updated &rarr;
         </a>
