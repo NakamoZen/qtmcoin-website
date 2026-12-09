@@ -16,23 +16,25 @@ export default function DotNav() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const els = sections
-      .map((s) => document.getElementById(s.id))
-      .filter(Boolean) as HTMLElement[];
+    const elMap = new Map<Element, number>();
+    sections.forEach((s, i) => {
+      const el = document.getElementById(s.id);
+      if (el) elMap.set(el, i);
+    });
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const idx = els.indexOf(entry.target as HTMLElement);
-            if (idx !== -1) setActive(idx);
+            const idx = elMap.get(entry.target);
+            if (idx !== undefined) setActive(idx);
           }
         });
       },
       { threshold: 0.3 }
     );
 
-    els.forEach((el) => observer.observe(el));
+    elMap.forEach((_, el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 

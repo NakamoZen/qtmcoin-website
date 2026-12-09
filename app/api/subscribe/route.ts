@@ -1,39 +1,64 @@
 import { NextResponse } from "next/server";
 import { Redis } from "@upstash/redis";
 
-// Lazy-init: only connect when env vars are present (Vercel injects them
-// automatically once you add a Redis integration from the Marketplace).
+const ALLOWED_ORIGINS = [
+  "https://www.qtmcoin.com",
+  "https://qtmcoin.com",
+  "https://qtmcoin.github.io",
+];
+
+function corsHeaders(origin: string | null) {
+  const allowed = origin && ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+  return {
+    "Access-Control-Allow-Origin": allowed,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
+}
+
+let redis: Redis | null | undefined;
+
 function getRedis(): Redis | null {
+  if (redis !== undefined) return redis;
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
-  return new Redis({ url, token });
+  if (!url || !token) {
+    redis = null;
+    return null;
+  }
+  redis = new Redis({ url, token });
+  return redis;
+}
+
+export async function OPTIONS(req: Request) {
+  const origin = req.headers.get("origin");
+  return new NextResponse(null, { status: 204, headers: corsHeaders(origin) });
 }
 
 export async function POST(req: Request) {
+  const origin = req.headers.get("origin");
+  const headers = corsHeaders(origin);
+
   try {
     const { email } = (await req.json()) as { email?: string };
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+      return NextResponse.json({ error: "Invalid email" }, { status: 400, headers });
     }
 
-    const redis = getRedis();
+    const r = getRedis();
 
-    if (redis) {
-      // Store as a sorted set: score = timestamp, member = email.
-      // Duplicates are silently ignored (same email won't be added twice).
-      await redis.zadd("subscribers", {
+    if (r) {
+      await r.zadd("subscribers", {
         score: Date.now(),
         member: email.toLowerCase(),
       });
     } else {
-      // No Redis configured — log to server console so it's not lost
-      console.log(`[subscribe] ${new Date().toISOString()} — ${email}`);
+      console.log(`[subscribe] ${new Date().toISOString()} — new subscriber`);
     }
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true }, { headers });
   } catch {
-    return NextResponse.json({ error: "Server error" }, { status: 500 });
+    return NextResponse.json({ error: "Server error" }, { status: 500, headers });
   }
 }
