@@ -5,7 +5,7 @@ import { useState } from "react";
 const commands = `git clone https://github.com/qtmcoin/qtmcoin.git
 cd qtmcoin
 cargo build --release
-./target/release/qtmcoin-node --dev`;
+./target/release/qtmcoin-node --dev --base-path ./qtmcoin-data`;
 
 export default function CopyTerminal() {
   const [copied, setCopied] = useState(false);
@@ -43,7 +43,7 @@ export default function CopyTerminal() {
           {"    "}Finished `release` profile
         </div>
         <div className="text-[#556677] mt-3">
-          $ ./target/release/qtmcoin-node --dev
+          $ ./target/release/qtmcoin-node --dev --base-path ./qtmcoin-data
         </div>
         <div className="text-[#334455] mt-1">
           {"   "}Initializing genesis block...
